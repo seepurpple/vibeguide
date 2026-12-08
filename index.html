@@ -1601,15 +1601,396 @@
       text-align: left;
     }
 
-    .ppt-demo-frame {
-      width: min(92vw, 1360px);
+    .ppt-demo-body {
+      width: min(94vw, 1440px);
       flex: 1;
       min-height: 0;
+      display: flex;
+      align-items: center;
+      gap: 1.8vw;
+    }
+
+    .ppt-demo-frame {
+      flex: 1;
+      height: 100%;
+      min-width: 0;
       border: 2px solid rgba(255, 255, 255, 0.22);
       border-radius: 16px;
       background: #ffffff;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
       pointer-events: auto;
+    }
+
+    .ppt-demo-note {
+      width: clamp(230px, 22vw, 330px);
+      flex-shrink: 0;
+      padding: 1.2em 1.25em;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 230, 0, 0.7);
+      background: rgba(16, 22, 32, 0.88);
+      color: #f3f6fb;
+      font-family: 'Jua', 'Apple SD Gothic Neo', sans-serif;
+      font-size: clamp(1rem, 1.4vw, 1.3rem);
+      line-height: 1.6;
+      word-break: keep-all;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ===== PPT 트랙 3쪽: 어떻게 만드나? ===== */
+    .slide-ppt-how {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.8vh;
+      padding: 2.6vh 2.8vw 9.2vh;
+      background: radial-gradient(circle at 50% 42%, #151e30 0%, #0b1016 72%);
+    }
+
+    .ppt-how-header {
+      width: min(95vw, 1480px);
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .ppt-how-grid {
+      position: relative;
+      width: min(95vw, 1480px);
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: clamp(16px, 2vw, 30px);
+      align-items: stretch;
+    }
+
+    /* 왼쪽 단: VS Code 프레임 */
+    .vscode-frame {
+      display: flex;
+      flex-direction: column;
+      background: #1e1e1e;
+      border: 1px solid #3c3c3c;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+      min-height: 0;
+    }
+
+    .vscode-titlebar {
+      height: 32px;
+      background: #252526;
+      border-bottom: 1px solid #333333;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      flex-shrink: 0;
+    }
+
+    .vscode-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .vscode-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .vscode-dot.red { background: #ff5f56; }
+    .vscode-dot.yellow { background: #ffbd2e; }
+    .vscode-dot.green { background: #27c93f; }
+
+    .vscode-title-text {
+      color: #cccccc;
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
+    }
+
+    .vscode-main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+    }
+
+    .vscode-activity {
+      width: 38px;
+      background: #2c2c2c;
+      border-right: 1px solid #333333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+      gap: 14px;
+      color: #858585;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .vscode-activity span.active {
+      color: #ffffff;
+    }
+
+    .vscode-editor-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vscode-tabs {
+      height: 32px;
+      background: #252526;
+      border-bottom: 1px solid #333333;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .vscode-tab {
+      height: 100%;
+      padding: 0 14px;
+      background: #1e1e1e;
+      border-top: 2px solid #ffe600;
+      border-right: 1px solid #333333;
+      color: #e6edf3;
+      font-family: 'Consolas', 'Apple SD Gothic Neo', monospace;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vscode-tab-badge {
+      color: #569cd6;
+      font-weight: 700;
+    }
+
+    .vscode-tiers {
+      flex: 1;
+      min-height: 0;
+      padding: clamp(10px, 1.3vh, 16px) clamp(12px, 1.4vw, 18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.1vh, 12px);
+      overflow-y: auto;
+    }
+
+    .md-tier {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: clamp(8px, 1.1vh, 13px) 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #569cd6;
+    }
+
+    .md-tier-2 { border-left-color: #4ec9b0; }
+    .md-tier-3 { border-left-color: #c586c0; }
+    .md-tier-4 {
+      border-left-color: #ffe600;
+      background: rgba(255, 230, 0, 0.07);
+      border-color: rgba(255, 230, 0, 0.35);
+    }
+
+    .md-tier-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: 'Jua', sans-serif;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .md-tier-4 .md-tier-num {
+      background: #ffe600;
+      color: #141414;
+    }
+
+    .md-tier-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .md-tier-heading {
+      font-family: 'Consolas', 'Jua', monospace, sans-serif;
+      font-size: clamp(0.86rem, 1.15vw, 1.05rem);
+      font-weight: 700;
+      color: #9cdcfe;
+    }
+
+    .md-tier-4 .md-tier-heading {
+      color: #ffe600;
+    }
+
+    .md-tier-desc {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-size: clamp(0.8rem, 1.05vw, 0.96rem);
+      line-height: 1.45;
+      color: #d7e2f2;
+      word-break: keep-all;
+    }
+
+    /* 오른쪽 단: 3개 에이전트 창 + 드래그 앤 드롭 모션 + 하단 문구 */
+    .ppt-how-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.6vh;
+      min-height: 0;
+    }
+
+    .agent-drop-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(16, 22, 32, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .agent-win-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(11, 16, 22, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      animation: dropTargetPulse 3.6s ease-in-out infinite;
+    }
+
+    .agent-win-card:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .agent-win-card:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .agent-win-label {
+      font-family: 'Jua', 'Apple SD Gothic Neo', sans-serif;
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .agent-win-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+      background: #161b22;
+    }
+
+    /* 드래그 앤 드롭 모션 */
+    .dnd-ghost {
+      position: absolute;
+      left: -6%;
+      top: 52%;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(30, 30, 30, 0.95);
+      border: 2px solid #ffe600;
+      color: #ffffff;
+      font-family: 'Consolas', 'Jua', monospace, sans-serif;
+      font-size: clamp(0.8rem, 1.05vw, 0.98rem);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 230, 0, 0.45);
+      pointer-events: none;
+      animation: dndDragAcross 3.6s ease-in-out infinite;
+    }
+
+    .dnd-cursor {
+      font-size: 1.25em;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+    }
+
+    @keyframes dndDragAcross {
+      0% {
+        transform: translate(0, 0) scale(0.96);
+        opacity: 0;
+      }
+      12% {
+        transform: translate(12%, -10%) scale(1.04);
+        opacity: 1;
+      }
+      55% {
+        transform: translate(195%, -26%) scale(1.06);
+        opacity: 1;
+      }
+      74% {
+        transform: translate(235%, -8%) scale(0.92);
+        opacity: 1;
+      }
+      86%, 100% {
+        transform: translate(235%, -8%) scale(0.75);
+        opacity: 0;
+      }
+    }
+
+    @keyframes dropTargetPulse {
+      0%, 58%, 100% {
+        border-color: rgba(255, 255, 255, 0.16);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      }
+      72%, 82% {
+        border-color: #ffe600;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 230, 0, 0.55);
+      }
+    }
+
+    .ppt-how-footer-note {
+      padding: 0.95em 1.3em;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 230, 0, 0.75);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-family: 'Jua', 'Apple SD Gothic Neo', sans-serif;
+      font-size: clamp(1rem, 1.45vw, 1.35rem);
+      line-height: 1.5;
+      text-align: center;
+      word-break: keep-all;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (max-width: 960px) {
+      .ppt-demo-body {
+        flex-direction: column;
+      }
+      .ppt-demo-note {
+        width: 100%;
+      }
+      .ppt-how-grid {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
     }
   </style>
 </head>
@@ -2149,13 +2530,110 @@
       <div class="ppt-demo-header">
         <h1 class="slide-title">ppt 웹앱이란?</h1>
       </div>
-      <iframe
-        class="ppt-demo-frame"
-        src="https://choiwoo179-glitch.github.io/3rd_grade_classroom/"
-        title="ppt 웹앱이란?"
-        allow="fullscreen; autoplay; clipboard-write"
-        loading="lazy"
-      ></iframe>
+      <div class="ppt-demo-body">
+        <iframe
+          class="ppt-demo-frame"
+          src="https://choiwoo179-glitch.github.io/3rd_grade_classroom/"
+          title="ppt 웹앱이란?"
+          allow="fullscreen; autoplay; clipboard-write"
+          loading="lazy"
+        ></iframe>
+        <aside class="ppt-demo-note">
+          기존 ppt와 다르지 않지만, ppt보다 자유도가 훨씬 높다. 직접 원하는 걸 만들어야 하는 ppt와 달리, 쪽마다 어떻게 구성하고 싶은지 말로 표현하면 만들어주니까 더 편하기도 함.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== PPT 트랙 3쪽: 어떻게 만드나? ===== -->
+    <section class="slide slide-ppt-how" data-track="ppt">
+      <div class="ppt-how-header">
+        <h1 class="slide-title">어떻게 만드나?</h1>
+      </div>
+      <div class="ppt-how-grid">
+        <!-- 왼쪽 단: VS Code 4단 프롬프트 구조 -->
+        <div class="vscode-frame" aria-label="VS Code 마크다운 설계서 구조">
+          <div class="vscode-titlebar">
+            <div class="vscode-dots" aria-hidden="true">
+              <span class="vscode-dot red"></span>
+              <span class="vscode-dot yellow"></span>
+              <span class="vscode-dot green"></span>
+            </div>
+            <span class="vscode-title-text">상호작용수업자료제작.md — Visual Studio Code</span>
+            <span style="width:36px;"></span>
+          </div>
+          <div class="vscode-main">
+            <div class="vscode-activity" aria-hidden="true">
+              <span class="active">📄</span>
+              <span>🔍</span>
+              <span>⚙️</span>
+            </div>
+            <div class="vscode-editor-col">
+              <div class="vscode-tabs">
+                <div class="vscode-tab">
+                  <span class="vscode-tab-badge">M↓</span>
+                  <span>상호작용수업자료제작.md</span>
+                </div>
+              </div>
+              <div class="vscode-tiers">
+                <div class="md-tier md-tier-1">
+                  <div class="md-tier-num">1</div>
+                  <div class="md-tier-body">
+                    <div class="md-tier-heading"># [SYSTEM ROLE] &amp; 1. 프로젝트 목적·개요</div>
+                    <div class="md-tier-desc">AI의 역할(수업용 웹앱 제작자)과 <strong>단일 HTML 파일(CSS·JS 포함)</strong>로 만든다는 기본 조건을 적습니다.</div>
+                  </div>
+                </div>
+                <div class="md-tier md-tier-2">
+                  <div class="md-tier-num">2</div>
+                  <div class="md-tier-body">
+                    <div class="md-tier-heading">## 2. 고정 디자인 시스템 &amp; 레이아웃 제약</div>
+                    <div class="md-tier-desc">배경·포인트 색상 테마, 반응형 글자 크기, 내비게이션 바(이전/다음·방향키), 클릭 전 음영 가림 등 <strong>공통 화면 규칙</strong>을 적습니다.</div>
+                  </div>
+                </div>
+                <div class="md-tier md-tier-3">
+                  <div class="md-tier-num">3</div>
+                  <div class="md-tier-body">
+                    <div class="md-tier-heading">## 3. 상호작용 구현 규칙 &amp; 편집모드</div>
+                    <div class="md-tier-desc">드래그·클릭·가상 실험·텍스트/이미지 규칙과 수업 중 직접 수정·저장할 수 있는 <strong>편집모드 ON/OFF</strong> 규칙을 적습니다.</div>
+                  </div>
+                </div>
+                <div class="md-tier md-tier-4">
+                  <div class="md-tier-num">4</div>
+                  <div class="md-tier-body">
+                    <div class="md-tier-heading">## 4. [실제 제작 요청 데이터] (차시별 내용)</div>
+                    <div class="md-tier-desc"><strong>[단원명/차시]</strong>와 <strong>[슬라이드 1, 2, ...]</strong>마다 넣을 텍스트, 이미지 경로, 원하는 상호작용을 쪽별로 말로 풀어서 적습니다.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 오른쪽 단: 3개 에이전트 창 + 드래그 앤 드롭 모션 + 하단 안내 -->
+        <div class="ppt-how-right">
+          <div class="agent-drop-stage">
+            <div class="agent-win-card">
+              <div class="agent-win-label">안티그래비티</div>
+              <img class="agent-win-thumb" data-copy-src="gemini" alt="안티그래비티 창" />
+            </div>
+            <div class="agent-win-card">
+              <div class="agent-win-label">클로드코드</div>
+              <img class="agent-win-thumb" data-copy-src="claude" alt="클로드코드 창" />
+            </div>
+            <div class="agent-win-card">
+              <div class="agent-win-label">코덱스</div>
+              <img class="agent-win-thumb" data-copy-src="gpt" alt="코덱스 창" />
+            </div>
+            <div class="dnd-ghost" aria-hidden="true">
+              <span>📄</span>
+              <span>수업자료.md</span>
+              <span class="dnd-cursor">🖱️</span>
+            </div>
+          </div>
+          <div class="ppt-how-footer-note">
+            작성한 md 파일을 쓰는 에이전트에게 주면서 '단순 정적 파일(html,css,js)로 구현해줘.'라고 말하면 됩니다.
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== 탐구학습 트랙 1쪽: PRD 작성 질문 ===== -->
@@ -2655,6 +3133,16 @@
     if (amugeonaFrame) {
       amugeonaFrame.srcdoc = "<!doctype html>\n<html lang=\"ko\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"theme-color\" content=\"#f6f3e8\">\n  <title>흔들흔들 건축실</title>\n  <style>\n:root {\n  color-scheme: light;\n  font-family: \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif;\n  color: #253d37;\n  background: #f6f3e8;\n  --ink: #253d37;\n  --muted: #54685f;\n  --teal: #185e4e;\n  --paper: #fffdf7;\n  --line: #deded0;\n}\n\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }\nbutton, input { font: inherit; }\nbutton:not(:disabled) { cursor: pointer; }\nbutton:disabled { cursor: default; }\n[hidden] { display: none !important; }\n:focus-visible { outline: 3px solid #206e91; outline-offset: 3px; }\n.page-width { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }\n\n.site-header { background: #eeefe2; border-bottom: 1px solid #dedfd0; }\n.header-inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n  min-height: 62px;\n}\n.brand, .subject { display: flex; gap: 10px; align-items: center; }\n.brand { font-weight: 800; letter-spacing: -.025em; }\n.subject { color: var(--muted); font-size: .85rem; text-align: right; }\n.brand-mark {\n  display: inline-block;\n  width: 24px;\n  height: 25px;\n  background: linear-gradient(126deg, #9ac2a6 50%, #3b8369 50%);\n  clip-path: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%);\n}\n\n.intro { margin: clamp(28px, 4vw, 50px) 0 24px; }\nh1, h2, h3, p { margin: 0; }\nh1 { font-size: clamp(2.5rem, 5.3vw, 4rem); line-height: 1.04; letter-spacing: -.075em; }\nh1 span { color: #267451; }\n.intro p { margin-top: 13px; color: var(--muted); font-size: clamp(.99rem, 1.5vw, 1.13rem); }\n\n.workbench { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 18px; align-items: start; }\n.panel {\n  min-width: 0;\n  background: var(--paper);\n  border: 1px solid var(--line);\n  border-radius: 22px;\n  box-shadow: 0 5px 0 #eae6d9;\n}\nh2 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.045em; }\n.editor { padding: 18px; }\n.editor-header, .editor-toolbar, .results-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}\n.editor-header { margin: 0 2px 15px; }\n.editor-header p, .results-header p { margin-top: 5px; color: var(--muted); font-size: .88rem; line-height: 1.45; }\n#bar-count {\n  flex: none;\n  padding: 7px 11px;\n  border-radius: 9px;\n  background: #e7eee2;\n  color: #285846;\n  font-size: .85rem;\n  font-weight: 800;\n  font-variant-numeric: tabular-nums;\n}\n.stage { position: relative; background: #e6f1e6; border: 1px solid #d4e2d5; border-radius: 13px; }\n#board { display: block; width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; cursor: crosshair; touch-action: manipulation; }\n.stage:has(.running-label:not([hidden])) #board { cursor: default; }\n.running-label {\n  position: absolute;\n  top: 10px;\n  left: 10px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 7px 10px;\n  border-radius: 8px;\n  background: #fff4d2;\n  color: #694518;\n  font-weight: 800;\n  font-size: .8rem;\n  pointer-events: none;\n}\n.running-label span { width: 8px; height: 8px; border-radius: 50%; background: #ae5f1c; }\n.editor-toolbar { margin-top: 12px; flex-wrap: wrap; }\n.foundation-key { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .83rem; }\n.foundation-key span { width: 11px; height: 11px; border: 1px solid #5a856f; background: #b6ceab; border-radius: 2px; }\n.tools { display: flex; gap: 7px; }\n.tools button {\n  min-height: 42px;\n  border: 1px solid #d5dbcf;\n  border-radius: 9px;\n  background: #f8faf3;\n  padding: 6px 11px;\n  color: #285344;\n  font-weight: 700;\n  font-size: .85rem;\n}\n.tools button:hover:not(:disabled) { background: #e9f2e7; }\n.tools button:disabled { color: #6e756e; background: #f4f2eb; }\n.tools button span { font-size: 1.08em; }\n.editor-status { min-height: 1.35em; margin-top: 5px; color: #365848; font-size: .86rem; }\n.editor-status[data-error=\"true\"] { color: #903b23; }\n\n.trial-panel { padding: 21px; }\n.trial-lead { color: var(--muted); font-size: .91rem; line-height: 1.55; margin-top: 7px; }\nfieldset { padding: 0; border: 0; margin: 21px 0 15px; min-inline-size: 0; }\nlegend { padding: 0; font-weight: 800; font-size: .84rem; margin-bottom: 8px; }\n.intensity-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }\n.intensity-options label { position: relative; min-width: 0; }\n.intensity-options input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }\n.intensity-options label > span {\n  display: grid;\n  justify-items: center;\n  gap: 3px;\n  padding: 9px 4px;\n  border: 1px solid #d7ded2;\n  border-radius: 10px;\n  color: #3b5e50;\n  background: #f7f8ef;\n  font-size: .9rem;\n  font-weight: 800;\n}\n.intensity-options i { letter-spacing: .12em; color: #477965; font-size: .78rem; font-style: normal; }\n.intensity-options input:checked + span { color: #164938; border-color: #2c795d; background: #deeedf; box-shadow: inset 0 0 0 1px #2c795d; }\n.intensity-options input:focus-visible + span { outline: 3px solid #206e91; outline-offset: 2px; }\n.intensity-options input:disabled { cursor: default; }\n.primary {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  width: 100%;\n  min-height: 51px;\n  padding: 0 14px;\n  color: #fffdf5;\n  background: var(--teal);\n  border: 0;\n  border-radius: 11px;\n  box-shadow: 0 3px 0 #0e4437;\n  font-weight: 800;\n}\n.primary:hover:not(:disabled) { background: #124f40; }\n.primary:disabled { color: #fffdf5; background: #4b7464; }\n.primary span[aria-hidden] { font-size: .76rem; }\n.trial-progress { display: flex; align-items: center; gap: 10px; min-height: 36px; color: var(--muted); font-size: .8rem; }\nprogress { display: block; flex: 1; width: 0; height: 7px; overflow: hidden; border: 0; border-radius: 10px; background: #e3e6d9; color: #277759; }\nprogress::-webkit-progress-bar { background: #e3e6d9; }\nprogress::-webkit-progress-value { background: #277759; border-radius: 10px; }\nprogress::-moz-progress-bar { background: #277759; border-radius: 10px; }\n#trial-time { min-width: 26px; text-align: right; font-variant-numeric: tabular-nums; }\n.trial-note { display: flex; gap: 10px; margin-top: 9px; padding: 12px; border-radius: 11px; background: #f8eed7; color: #5e4b2c; }\n.trial-note p { font-size: .83rem; line-height: 1.55; }\n.trial-note strong { color: #513e23; }\n.note-icon { flex: none; display: grid; place-items: center; align-self: start; width: 25px; height: 25px; border-radius: 7px; background: #edd6a3; color: #63491f; font-weight: 900; }\n\n.results { margin-top: 21px; padding: 17px 20px; }\n.results-header { flex-wrap: wrap; }\n.results-header p { margin: 0; }\n.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }\n.result-card { background: #f4f4e9; border: 1px solid #e5e5d7; border-radius: 13px; padding: 13px; }\n.result-card.reinforced { background: #eef5e9; border-color: #dbe6d8; }\n.result-card h3 { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: .98rem; }\n.result-state { color: #23593f; font-size: .82rem; }\n.result-state.failed { color: #973c25; }\n.result-card dl { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 12px 0 0; }\n.result-card dt { color: var(--muted); font-size: .8rem; }\n.result-card dd { margin: 3px 0 0; font-weight: 800; font-variant-numeric: tabular-nums; }\n#comparison, .reflection { font-size: .9rem; margin-top: 10px; line-height: 1.45; }\n.reflection { color: var(--muted); }\nfooter { color: var(--muted); padding: 17px 2px 22px; font-size: .78rem; }\n.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n\n@media (max-width: 980px) {\n  .page-width { width: calc(100% - 40px); }\n  .workbench { grid-template-columns: minmax(0, 1fr) 248px; gap: 14px; }\n  .editor, .trial-panel { padding: 14px; }\n}\n@media (max-width: 730px) {\n  .page-width { width: calc(100% - 26px); }\n  .workbench { grid-template-columns: minmax(0, 1fr); }\n  .header-inner { min-height: 54px; }\n  .subject { font-size: .75rem; }\n  .editor-header p, .results-header p { font-size: .83rem; }\n  .results { margin-top: 16px; padding: 15px; }\n}\n@media (max-width: 370px) {\n  .result-grid { grid-template-columns: minmax(0, 1fr); }\n}\n\n</style>\n  \n  \n</head>\n<body>\n  <header class=\"site-header\">\n    <div class=\"page-width header-inner\">\n      <span class=\"brand\"><span class=\"brand-mark\" aria-hidden=\"true\"></span> 구조 실험실</span>\n      <span class=\"subject\">중학교 기술·가정 <span aria-hidden=\"true\">/</span> 건축설계</span>\n    </div>\n  </header>\n\n  <main class=\"page-width\">\n    <header class=\"intro\">\n      <h1>흔들흔들 <span>건축실</span></h1>\n      <p>막대로 건물 뼈대를 짓고, 지진에 버티도록 보강해 보세요.</p>\n    </header>\n\n    <div class=\"workbench\">\n      <section class=\"panel editor\" aria-labelledby=\"editor-title\">\n        <header class=\"editor-header\">\n          <div>\n            <h2 id=\"editor-title\">뼈대 작업대</h2>\n            <p>점 두 개를 눌러 연결하세요. 막대는 점 사이를 눌러 선택하세요.</p>\n          </div>\n          <output id=\"bar-count\" aria-label=\"사용한 막대 수\">0 / 36</output>\n        </header>\n        <p id=\"keyboard-help\" class=\"sr-only\">방향키로 이동하고 Enter로 점을 선택하세요. 대괄호 키로 막대를 선택하고 Delete로 지울 수 있습니다. Escape로 선택을 취소하세요.</p>\n        <div class=\"stage\">\n          <canvas id=\"board\" width=\"800\" height=\"480\" tabindex=\"0\" aria-label=\"건축 격자\" aria-describedby=\"keyboard-help\"></canvas>\n          <span class=\"running-label\" id=\"running-label\" hidden><span aria-hidden=\"true\"></span> 지진 시험 중</span>\n        </div>\n        <div class=\"editor-toolbar\">\n          <p class=\"foundation-key\"><span aria-hidden=\"true\"></span> 기초 고정점</p>\n          <div class=\"tools\">\n            <button id=\"remove\" type=\"button\" disabled>막대 삭제</button>\n            <button id=\"undo\" type=\"button\" disabled><span aria-hidden=\"true\">↶</span> 되돌리기</button>\n          </div>\n        </div>\n        <p id=\"editor-status\" class=\"editor-status\" role=\"status\">맨 아래 기초에 첫 막대를 연결해 보세요.</p>\n        <p id=\"keyboard-status\" class=\"sr-only\" aria-live=\"polite\"></p>\n      </section>\n\n      <aside class=\"panel trial-panel\" aria-labelledby=\"trial-title\">\n        <h2 id=\"trial-title\">지진 시험</h2>\n        <p class=\"trial-lead\">흔들림의 세기를 골라 뼈대가 얼마나 버티는지 확인하세요.</p>\n\n        <fieldset id=\"intensity\">\n          <legend>흔들림 단계</legend>\n          <div class=\"intensity-options\">\n            <label><input type=\"radio\" name=\"intensity\" value=\"weak\"><span><i aria-hidden=\"true\">▂</i>약</span></label>\n            <label><input type=\"radio\" name=\"intensity\" value=\"medium\" checked><span><i aria-hidden=\"true\">▂▅</i>중</span></label>\n            <label><input type=\"radio\" name=\"intensity\" value=\"strong\"><span><i aria-hidden=\"true\">▂▅▇</i>강</span></label>\n          </div>\n        </fieldset>\n\n        <button class=\"primary\" id=\"trial\" type=\"button\"><span id=\"trial-label\">첫 시험 시작</span><span aria-hidden=\"true\">▶</span></button>\n        <div class=\"trial-progress\">\n          <progress id=\"progress\" max=\"6\" value=\"0\" aria-label=\"지진 시험 진행 시간\"></progress>\n          <span id=\"trial-time\" aria-hidden=\"true\">6초</span>\n        </div>\n        <div class=\"trial-note\">\n          <span class=\"note-icon\" aria-hidden=\"true\">↔</span>\n          <p><strong>같은 세기로 비교해요</strong><br>첫 시험 뒤 막대 위치를 바꿔 보세요. 같은 흔들림에서 보강 효과를 볼 수 있어요.</p>\n        </div>\n      </aside>\n    </div>\n\n    <section class=\"panel results\" id=\"results\" aria-labelledby=\"results-title\">\n      <header class=\"results-header\">\n        <h2 id=\"results-title\">시험 기록</h2>\n        <p id=\"result-meta\">첫 시험을 마치면 기록이 표시됩니다.</p>\n      </header>\n      <div id=\"result-content\" hidden>\n        <div class=\"result-grid\">\n          <article class=\"result-card\">\n            <h3>첫 설계 <span id=\"before-state\" class=\"result-state\"></span></h3>\n            <dl>\n              <div><dt>최대 흔들림</dt><dd id=\"before-drift\">—</dd></div>\n              <div><dt>끊어진 막대</dt><dd id=\"before-breaks\">—</dd></div>\n            </dl>\n          </article>\n          <article class=\"result-card reinforced\">\n            <h3>보강 설계 <span id=\"after-state\" class=\"result-state\"></span></h3>\n            <dl>\n              <div><dt>최대 흔들림</dt><dd id=\"after-drift\">—</dd></div>\n              <div><dt>끊어진 막대</dt><dd id=\"after-breaks\">—</dd></div>\n            </dl>\n          </article>\n        </div>\n        <p id=\"comparison\" role=\"status\"></p>\n        <p class=\"reflection\" id=\"reflection\" hidden>어디를 바꿨고, 같은 흔들림에서 무엇이 달라졌나요?</p>\n      </div>\n    </section>\n    <footer>구조 비교용 수업 모형</footer>\n  </main>\n<script>\n'use strict';\n\nconst Structure = (() => {\n  const COLS = 9;\n  const ROWS = 7;\n  const FOUNDATION = ROWS - 1;\n  const BAR_LIMIT = 36;\n  const STEP = 1 / 120;\n  const DURATION = 6;\n  const AMPLITUDE = { weak: 0.08, medium: 0.16, strong: 0.28 };\n  const pointKey = ({ col, row }) => row * COLS + col;\n  const inGrid = point => point &&\n    Number.isInteger(point.col) && point.col >= 0 && point.col < COLS &&\n    Number.isInteger(point.row) && point.row >= 0 && point.row < ROWS;\n\n  function addBar(bars, from, to) {\n    if (!inGrid(from) || !inGrid(to)) return { error: 'outside-grid' };\n    const start = pointKey(from);\n    const end = pointKey(to);\n    if (start === end) return { error: 'same-point' };\n    if (bars.some(bar => {\n      const a = pointKey(bar.from);\n      const b = pointKey(bar.to);\n      return (a === start && b === end) || (a === end && b === start);\n    })) return { error: 'duplicate' };\n    if (bars.length >= BAR_LIMIT) return { error: 'limit' };\n    return { bars: [...bars, { from: { ...from }, to: { ...to } }] };\n  }\n\n  function pickBar(bars, col, row, selected) {\n    const distances = bars.map(({ from, to }) => {\n      const dx = to.col - from.col;\n      const dy = to.row - from.row;\n      const along = ((col - from.col) * dx + (row - from.row) * dy) / (dx * dx + dy * dy);\n      const position = Math.max(0, Math.min(1, along));\n      return Math.hypot(col - from.col - position * dx, row - from.row - position * dy);\n    });\n    const nearest = Math.min(...distances);\n    if (nearest >= 0.22) return -1;\n    const matches = [];\n    distances.forEach((distance, index) => {\n      if (distance < 0.22 && distance <= nearest + 0.035) matches.push(index);\n    });\n    return matches[(matches.indexOf(selected) + 1) % matches.length];\n  }\n\n  function unsupportedPoints(points, links) {\n    const neighbors = points.map(() => []);\n    for (const { a, b, broken } of links) {\n      if (broken) continue;\n      neighbors[a].push(b);\n      neighbors[b].push(a);\n    }\n    const queue = [];\n    const grounded = new Set();\n    points.forEach(({ row }, index) => {\n      if (row !== FOUNDATION) return;\n      grounded.add(index);\n      queue.push(index);\n    });\n    for (let i = 0; i < queue.length; i++) {\n      for (const next of neighbors[queue[i]]) {\n        if (grounded.has(next)) continue;\n        grounded.add(next);\n        queue.push(next);\n      }\n    }\n    return points.filter((_, index) => !grounded.has(index));\n  }\n\n  function makeGraph(bars) {\n    const points = [];\n    const indices = new Map();\n    function indexOf(point) {\n      const key = pointKey(point);\n      if (!indices.has(key)) {\n        indices.set(key, points.length);\n        points.push(point);\n      }\n      return indices.get(key);\n    }\n    const links = bars.map(({ from, to }) => ({ a: indexOf(from), b: indexOf(to) }));\n    return { points, links };\n  }\n\n  function validateStructure(bars) {\n    if (!bars.length) return { ok: false, error: 'empty', points: [] };\n    if (bars.length > BAR_LIMIT) return { ok: false, error: 'limit', points: [] };\n    if (bars.some(({ from, to }) => !inGrid(from) || !inGrid(to))) {\n      return { ok: false, error: 'outside-grid', points: [] };\n    }\n    const { points, links } = makeGraph(bars);\n    const unsupported = unsupportedPoints(points, links);\n    if (unsupported.length) return { ok: false, error: 'floating', points: unsupported };\n    if (points.every(({ row }) => row === FOUNDATION)) {\n      return { ok: false, error: 'above-foundation', points };\n    }\n    return { ok: true, points: [] };\n  }\n\n  function simulate(bars, intensity) {\n    const validation = validateStructure(bars);\n    if (!validation.ok) throw new Error(validation.error);\n    if (!Object.hasOwn(AMPLITUDE, intensity)) throw new Error('invalid intensity');\n    const orderedBars = bars.map(({ from, to }) =>\n      pointKey(from) < pointKey(to) ? { from, to } : { from: to, to: from });\n    orderedBars.sort((a, b) => pointKey(a.from) - pointKey(b.from) || pointKey(a.to) - pointKey(b.to));\n    const { points, links } = makeGraph(orderedBars);\n    const joints = points.map(({ col, row }) => ({\n      col, row, x: col, y: row, previousX: col, previousY: row, free: Number(row !== FOUNDATION),\n    }));\n    links.forEach(link => {\n      const a = joints[link.a];\n      const b = joints[link.b];\n      link.length = Math.hypot(a.x - b.x, a.y - b.y);\n      link.overload = 0;\n      link.broken = false;\n    });\n    const frames = [];\n    const driftByRow = {};\n    let brokenCount = 0;\n    let collapsed = false;\n\n    function capture(ground) {\n      for (const { x, col, row, free } of joints) {\n        if (!free) continue;\n        driftByRow[row] = Math.max(driftByRow[row] ?? 0, Math.abs(x - col - ground));\n      }\n      frames.push({\n        ground, points: joints.map(({ x, y }) => ({ x, y })), brokenCount, collapsed,\n        broken: links.map(link => link.broken),\n      });\n    }\n\n    capture(0);\n    const steps = DURATION / STEP;\n    for (let step = 1; step <= steps; step++) {\n      const time = step * STEP;\n      const envelope = Math.sin(Math.PI * time / DURATION) ** 2;\n      const wave = 0.7 * Math.sin(2 * Math.PI * 1.15 * time) +\n        0.3 * Math.sin(2 * Math.PI * 2.35 * time);\n      const ground = step === steps ? 0 : AMPLITUDE[intensity] * envelope * wave;\n      for (const joint of joints) {\n        if (!joint.free) {\n          joint.x = joint.col + ground;\n          continue;\n        }\n        const { x, y } = joint;\n        joint.x += (x - joint.previousX) * 0.994;\n        joint.y += (y - joint.previousY) * 0.994 + 7 * STEP ** 2;\n        joint.previousX = x;\n        joint.previousY = y;\n      }\n\n      let brokeThisStep = false;\n      for (const link of links) {\n        if (link.broken) continue;\n        const a = joints[link.a];\n        const b = joints[link.b];\n        const strain = Math.abs(Math.hypot(b.x - a.x, b.y - a.y) / link.length - 1);\n        link.overload = strain > 0.018 ? link.overload + 1 : 0;\n        if (link.overload >= 8) {\n          link.broken = true;\n          brokenCount++;\n          brokeThisStep = true;\n        }\n      }\n\n      for (let pass = 0; pass < 6; pass++) {\n        // Alternate the pass order so a drawing's insertion order has less influence.\n        for (let i = 0; i < links.length; i++) {\n          const link = links[pass % 2 ? links.length - 1 - i : i];\n          const a = joints[link.a];\n          const b = joints[link.b];\n          const movable = a.free + b.free;\n          if (link.broken || !movable) continue;\n          const dx = b.x - a.x;\n          const dy = b.y - a.y;\n          const length = Math.hypot(dx, dy);\n          if (length < 1e-8) continue;\n          const correction = (length - link.length) * 0.85 / (length * movable);\n          a.x += dx * correction * a.free;\n          a.y += dy * correction * a.free;\n          b.x -= dx * correction * b.free;\n          b.y -= dy * correction * b.free;\n        }\n      }\n      if (!collapsed) {\n        collapsed = joints.some(joint => joint.y > FOUNDATION + 1e-6) ||\n          (brokeThisStep && unsupportedPoints(points, links).length > 0);\n      }\n      for (const joint of joints) {\n        if (joint.y <= FOUNDATION + 0.35) continue;\n        joint.y = FOUNDATION + 0.35;\n        joint.previousY = joint.y;\n      }\n      capture(ground);\n    }\n    return { frames, links: links.map(({ a, b }) => ({ a, b })), driftByRow, brokenCount, collapsed };\n  }\n\n  function compareResults(before, after) {\n    const row = Object.keys(before.driftByRow).map(Number).sort((a, b) => a - b)\n      .find(value => Object.hasOwn(after.driftByRow, value));\n    if (row === undefined) return null;\n    const previous = before.driftByRow[row];\n    const current = after.driftByRow[row];\n    return { row, before: previous, after: current, delta: current - previous };\n  }\n\n  return { COLS, ROWS, FOUNDATION, BAR_LIMIT, STEP, DURATION, addBar, pickBar, validateStructure, simulate, compareResults };\n})();\n\nif (typeof module !== 'undefined') module.exports = Structure;\n\n<\/script>\n<script>\n'use strict';\n\nconst { COLS, ROWS, FOUNDATION, BAR_LIMIT, STEP, DURATION, addBar, pickBar, validateStructure, simulate, compareResults } = Structure;\nconst WIDTH = 800;\nconst HEIGHT = 480;\nconst LEFT = 144;\nconst TOP = 43;\nconst CELL = 64;\nconst byId = id => document.getElementById(id);\nconst board = byId('board');\nconst ctx = board.getContext('2d');\nconst trial = byId('trial');\nconst removeButton = byId('remove');\nconst undoButton = byId('undo');\nconst intensity = byId('intensity');\nconst progress = byId('progress');\nconst stageNames = { weak: '약', medium: '중', strong: '강' };\nconst errors = {\n  'same-point': '다른 점을 골라 막대를 이어 주세요.',\n  'outside-grid': '격자 안의 점을 골라 주세요.',\n  duplicate: '이미 두 점을 잇는 막대가 있어요.',\n  limit: '막대는 36개까지 쓸 수 있어요.',\n  empty: '시험하려면 먼저 막대를 연결하세요.',\n  floating: '표시된 부분을 기초와 연결한 뒤 시험하세요.',\n  'above-foundation': '기초 위에 뼈대를 더 만든 뒤 시험하세요.',\n};\n\nlet bars = [];\nconst undoStack = [];\nlet startPoint = null;\nlet selectedBar = -1;\nlet invalidPoints = [];\nlet cursor = { col: 4, row: FOUNDATION };\nlet keyboardActive = false;\nlet baseline = null;\nlet running = false;\nlet displayFrame = null;\nlet displayLinks = [];\n\nconst px = col => LEFT + col * CELL;\nconst py = row => TOP + row * CELL;\n\nfunction polygon(color, ...coords) {\n  ctx.beginPath();\n  ctx.moveTo(coords[0], coords[1]);\n  for (let i = 2; i < coords.length; i += 2) ctx.lineTo(coords[i], coords[i + 1]);\n  ctx.closePath();\n  ctx.fillStyle = color;\n  ctx.fill();\n}\n\nfunction line(x1, y1, x2, y2, color, width) {\n  ctx.beginPath();\n  ctx.moveTo(x1, y1);\n  ctx.lineTo(x2, y2);\n  ctx.strokeStyle = color;\n  ctx.lineWidth = width;\n  ctx.stroke();\n}\n\nfunction dot(x, y, radius, fill, border, width = 1) {\n  ctx.beginPath();\n  ctx.arc(x, y, radius, 0, Math.PI * 2);\n  ctx.fillStyle = fill;\n  ctx.fill();\n  if (border) {\n    ctx.strokeStyle = border;\n    ctx.lineWidth = width;\n    ctx.stroke();\n  }\n}\n\nfunction tree(x, y, size) {\n  polygon('#9da88a', x - 3, y, x + 3, y, x + 3, y - 25 * size, x - 3, y - 25 * size);\n  polygon('#adcbac', x - 24 * size, y - 9, x, y - 76 * size, x + 23 * size, y - 9);\n  polygon('#87b197', x, y - 76 * size, x + 23 * size, y - 9, x + 2 * size, y - 9);\n}\n\nfunction landscape(ground) {\n  ctx.fillStyle = '#e6f1e6';\n  ctx.fillRect(0, 0, WIDTH, HEIGHT);\n  polygon('#f3f4d7', 738, 38, 755, 46, 760, 63, 749, 78, 731, 80, 715, 68, 715, 51);\n  polygon('#f0f6ed', 24, 112, 41, 96, 61, 99, 77, 84, 99, 90, 118, 109);\n  polygon('#f0f6ed', 678, 158, 700, 141, 721, 144, 739, 128, 760, 131, 782, 157);\n  polygon('#d4e7d8', 0, 330, 74, 248, 129, 298, 205, 392, 0, 416);\n  polygon('#c5dfd1', 0, 366, 74, 248, 80, 348, 38, 405, 0, 420);\n  polygon('#d1e5d8', 608, 413, 714, 290, 770, 246, 800, 274, 800, 424);\n  polygon('#c4dfd0', 722, 423, 770, 246, 800, 274, 800, 424);\n  polygon('#dcebdc', 0, 399, 140, 365, 275, 405, 430, 390, 586, 408, 734, 373, 800, 394, 800, 445, 0, 445);\n  ctx.save();\n  ctx.translate(ground * CELL, 0);\n  tree(76, 434, 0.83);\n  tree(112, 434, 0.55);\n  tree(715, 435, 0.68);\n  tree(752, 435, 0.9);\n  polygon('#b8cb9f', -70, 434, 874, 434, 874, 480, -70, 480);\n  polygon('#a5bd91', -70, 454, 140, 442, 310, 452, 480, 439, 636, 452, 874, 442, 874, 480, -70, 480);\n  polygon('#a0b68a', 252, 480, 331, 452, 480, 439, 600, 480);\n  for (let col = 0; col < COLS; col++) {\n    const x = px(col);\n    polygon('#a0ab90', x - 16, 439, x + 16, 439, x + 23, 449, x - 22, 449);\n    polygon('#dce4bd', x - 16, 439, x + 16, 439, x + 11, 433, x - 11, 433);\n  }\n  ctx.restore();\n}\n\nfunction beam(a, b, color, highlight, width = 9) {\n  const x1 = px(a.x);\n  const y1 = py(a.y);\n  const x2 = px(b.x);\n  const y2 = py(b.y);\n  ctx.lineCap = 'round';\n  line(x1, y1, x2, y2, color, width);\n  line(x1, y1 - 1, x2, y2 - 1, highlight, width / 3);\n}\n\nfunction render() {\n  const backingScale = board.width / WIDTH;\n  ctx.setTransform(backingScale, 0, 0, board.height / HEIGHT, 0, 0);\n  ctx.lineCap = 'butt';\n  const ground = displayFrame?.ground ?? 0;\n  landscape(ground);\n\n  if (displayFrame) {\n    displayLinks.forEach(({ a, b }, index) => {\n      const from = displayFrame.points[a];\n      const to = displayFrame.points[b];\n      if (!displayFrame.broken[index]) {\n        beam(from, to, '#23664f', '#5ca081');\n        return;\n      }\n      const fraction = 0.32;\n      const dx = (to.x - from.x) * fraction;\n      const dy = (to.y - from.y) * fraction;\n      beam(from, { x: from.x + dx, y: from.y + dy }, '#9a492c', '#de9d69', 7);\n      beam(to, { x: to.x - dx, y: to.y - dy }, '#9a492c', '#de9d69', 7);\n    });\n    for (const { x, y } of displayFrame.points) dot(px(x), py(y), 5, '#505c4d', '#eef5e5', 1.5);\n    return;\n  }\n\n  for (let col = 0; col < COLS; col++) {\n    line(px(col), py(0), px(col), py(FOUNDATION), '#c0d8c8', 1.1);\n  }\n  for (let row = 0; row < ROWS; row++) {\n    line(px(0), py(row), px(COLS - 1), py(row), '#c0d8c8', 1.1);\n  }\n  const connected = new Set();\n  bars.forEach(({ from, to }, index) => {\n    connected.add(from.row * COLS + from.col);\n    connected.add(to.row * COLS + to.col);\n    const a = { x: from.col, y: from.row };\n    const b = { x: to.col, y: to.row };\n    if (index === selectedBar) beam(a, b, '#f9e4a6', '#f9e4a6', 16);\n    beam(a, b, index === selectedBar ? '#9b4a25' : '#23664f',\n      index === selectedBar ? '#e1a46c' : '#5ca081');\n  });\n  for (let row = 0; row < ROWS; row++) {\n    for (let col = 0; col < COLS; col++) {\n      const x = px(col);\n      const y = py(row);\n      if (row === FOUNDATION) {\n        ctx.fillStyle = '#55816e';\n        ctx.fillRect(x - 5, y - 5, 10, 10);\n      } else if (connected.has(row * COLS + col)) {\n        dot(x, y, 5, '#205a47', '#f7faf0', 1.5);\n      } else {\n        dot(x, y, 3.6, '#f7faf0', '#6e9883', 1.5);\n      }\n    }\n  }\n  for (const { col, row } of invalidPoints) dot(px(col), py(row), 9, '#fde4c7', '#9b4a25', 2);\n  if (startPoint) dot(px(startPoint.col), py(startPoint.row), 10, '#f5c873', '#8c492a', 2.4);\n  if (keyboardActive) {\n    ctx.strokeStyle = '#206e91';\n    ctx.lineWidth = 2.5;\n    ctx.strokeRect(px(cursor.col) - 14, py(cursor.row) - 14, 28, 28);\n  }\n}\n\nfunction status(message, error = false) {\n  const element = byId('editor-status');\n  element.textContent = message;\n  element.dataset.error = String(error);\n}\n\nfunction updateEditor() {\n  byId('bar-count').textContent = bars.length + ' / ' + BAR_LIMIT;\n  removeButton.disabled = running || selectedBar < 0;\n  undoButton.disabled = running || !undoStack.length;\n  render();\n}\n\nfunction edit(next) {\n  undoStack.push(bars);\n  bars = next;\n  startPoint = null;\n  selectedBar = -1;\n  invalidPoints = [];\n  updateEditor();\n}\n\nfunction choosePoint(point) {\n  invalidPoints = [];\n  selectedBar = -1;\n  if (!startPoint) {\n    startPoint = point;\n    status('이어 줄 점을 한 번 더 눌러 주세요.');\n    updateEditor();\n    return;\n  }\n  const result = addBar(bars, startPoint, point);\n  if (result.error) {\n    status(errors[result.error], true);\n    updateEditor();\n    return;\n  }\n  edit(result.bars);\n  status(baseline ? '막대를 연결했어요. 보강한 뼈대를 시험해 보세요.' : '막대를 연결했어요.');\n}\n\nfunction chooseBar(index) {\n  startPoint = null;\n  invalidPoints = [];\n  selectedBar = index;\n  if (index < 0) {\n    status('격자의 점을 눌러 막대를 연결하세요.');\n  } else {\n    const { from, to } = bars[index];\n    const label = ({ col, row }) => `${col + 1}열·높이 ${FOUNDATION - row}칸`;\n    status(`${label(from)} ↔ ${label(to)} 선택. 겹치면 같은 곳을 다시 누르세요.`);\n  }\n  updateEditor();\n}\n\nfunction removeBar() {\n  if (running || selectedBar < 0) return;\n  edit(bars.filter((_, index) => index !== selectedBar));\n  status('막대를 지웠어요.');\n}\n\nboard.addEventListener('click', event => {\n  if (running) return;\n  const bounds = board.getBoundingClientRect();\n  const x = ((event.clientX - bounds.left) * WIDTH / bounds.width - LEFT) / CELL;\n  const y = ((event.clientY - bounds.top) * HEIGHT / bounds.height - TOP) / CELL;\n  const col = Math.round(x);\n  const row = Math.round(y);\n  keyboardActive = false;\n  if (col >= 0 && col < COLS && row >= 0 && row < ROWS && Math.hypot(x - col, y - row) <= 0.30) {\n    cursor = { col, row };\n    choosePoint(cursor);\n    return;\n  }\n  chooseBar(pickBar(bars, x, y, selectedBar));\n});\n\nconst directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };\nboard.addEventListener('keydown', event => {\n  if (running) return;\n  const { key } = event;\n  if (Object.hasOwn(directions, key)) {\n    const [dx, dy] = directions[key];\n    cursor = {\n      col: Math.max(0, Math.min(COLS - 1, cursor.col + dx)),\n      row: Math.max(0, Math.min(FOUNDATION, cursor.row + dy)),\n    };\n    keyboardActive = true;\n    byId('keyboard-status').textContent = `${cursor.col + 1}열, 기초에서 ${FOUNDATION - cursor.row}칸 높이`;\n    render();\n  } else if (key === 'Enter' || key === ' ') {\n    keyboardActive = true;\n    choosePoint(cursor);\n  } else if (key === 'Escape') {\n    chooseBar(-1);\n  } else if (key === 'Delete' || key === 'Backspace') {\n    removeBar();\n  } else if ((key === '[' || key === ']') && bars.length) {\n    const next = selectedBar < 0 ? (key === ']' ? 0 : bars.length - 1) :\n      (selectedBar + (key === ']' ? 1 : -1) + bars.length) % bars.length;\n    chooseBar(next);\n  } else {\n    return;\n  }\n  event.preventDefault();\n});\nboard.addEventListener('focus', () => {\n  if (board.matches(':focus-visible')) {\n    keyboardActive = true;\n    render();\n  }\n});\nboard.addEventListener('blur', () => {\n  keyboardActive = false;\n  render();\n});\nremoveButton.addEventListener('click', removeBar);\nundoButton.addEventListener('click', () => {\n  if (running || !undoStack.length) return;\n  bars = undoStack.pop();\n  startPoint = null;\n  selectedBar = -1;\n  invalidPoints = [];\n  status('마지막 편집을 되돌렸어요.');\n  updateEditor();\n});\n\nfunction showTrialResult(prefix, result, drift) {\n  byId(prefix + '-drift').textContent = drift === undefined ? '—' : drift.toFixed(3) + '칸';\n  byId(prefix + '-breaks').textContent = result ? result.brokenCount + '개' : '—';\n  const state = byId(prefix + '-state');\n  state.textContent = result ? (result.collapsed ? '붕괴' : '버팀') : '시험 전';\n  state.classList.toggle('failed', Boolean(result?.collapsed));\n}\n\nfunction showResults(stage, before, after) {\n  byId('result-content').hidden = false;\n  const comparison = after ? compareResults(before, after) : null;\n  const topRow = Math.min(...Object.keys(before.driftByRow).map(Number));\n  showTrialResult('before', before, after ? comparison?.before : before.driftByRow[topRow]);\n  showTrialResult('after', after, comparison?.after);\n  const row = after ? comparison?.row : topRow;\n  byId('result-meta').textContent = stageNames[stage] + ' 단계 · ' +\n    (row === undefined ? '공통 높이 없음' : `기초에서 ${FOUNDATION - row}칸 위 측정`);\n  byId('reflection').hidden = !after;\n  const rounded = comparison\n    ? Number(comparison.after.toFixed(3)) - Number(comparison.before.toFixed(3)) : 0;\n  let summary = '막대의 위치를 바꾼 뒤 다시 시험해 보세요.';\n  if (after && !comparison) summary = '두 설계에 공통 높이가 없어 파손과 붕괴 여부를 비교할 수 있어요.';\n  if (comparison) {\n    summary = rounded === 0 ? '표시 단위에서 최대 흔들림이 같아요.' :\n      `보강 후 최대 흔들림이 ${Math.abs(rounded).toFixed(3)}칸 ${rounded < 0 ? '줄었어요' : '늘었어요'}.`;\n  }\n  byId('comparison').textContent = summary;\n}\n\ntrial.addEventListener('click', () => {\n  if (running) return;\n  const validation = validateStructure(bars);\n  invalidPoints = validation.points;\n  if (!validation.ok) {\n    status(errors[validation.error], true);\n    render();\n    return;\n  }\n  const stage = intensity.querySelector(':checked').value;\n  const current = simulate(bars, stage);\n  const firstTrial = baseline === null;\n  if (firstTrial) baseline = { bars, stage, result: current };\n  if (baseline.stage !== stage) {\n    baseline.result = simulate(baseline.bars, stage);\n    baseline.stage = stage;\n  }\n\n  running = true;\n  trial.disabled = true;\n  intensity.disabled = true;\n  startPoint = null;\n  selectedBar = -1;\n  byId('trial-label').textContent = '시험 중';\n  byId('running-label').hidden = false;\n  status('뼈대의 흔들림을 관찰하세요.');\n  displayFrame = current.frames[0];\n  displayLinks = current.links;\n  progress.value = 0;\n  updateEditor();\n  const start = performance.now();\n\n  function tick(now) {\n    const elapsed = Math.min(DURATION, (now - start) / 1000);\n    const index = Math.max(0, Math.floor(elapsed / STEP));\n    displayFrame = current.frames[index];\n    progress.value = elapsed;\n    byId('trial-time').textContent = Math.ceil(DURATION - elapsed) + '초';\n    if (elapsed < DURATION) {\n      render();\n      requestAnimationFrame(tick);\n      return;\n    }\n    displayFrame = null;\n    displayLinks = [];\n    running = false;\n    trial.disabled = false;\n    intensity.disabled = false;\n    byId('running-label').hidden = true;\n    byId('trial-time').textContent = '완료';\n    byId('trial-label').textContent = '다시 시험';\n    showResults(stage, baseline.result, firstTrial ? null : current);\n    status(firstTrial ? '첫 시험이 끝났어요. 막대의 위치를 바꿔 보강해 보세요.' : '재시험이 끝났어요. 아래 시험 기록에서 비교해 보세요.');\n    updateEditor();\n  }\n\n  requestAnimationFrame(tick);\n});\n\nfunction resizeBoard() {\n  const { width, height } = board.getBoundingClientRect();\n  const scale = Math.min(window.devicePixelRatio || 1, 2);\n  board.width = Math.max(1, Math.round(width * scale));\n  board.height = Math.max(1, Math.round(height * scale));\n  render();\n}\n\nnew ResizeObserver(resizeBoard).observe(board);\nresizeBoard();\n\n<\/script>\n</body>\n</html>\n";
     }
+
+    const agentThumbSrcMap = {
+      gemini: tracks.gemini[1]?.querySelector('img')?.src || '',
+      claude: tracks.claude[2]?.querySelector('img')?.src || '',
+      gpt: tracks.gpt[2]?.querySelector('img')?.src || '',
+    };
+    document.querySelectorAll('.agent-win-thumb[data-copy-src]').forEach((img) => {
+      const key = img.getAttribute('data-copy-src');
+      if (agentThumbSrcMap[key]) img.src = agentThumbSrcMap[key];
+    });
 
     updatePrdOutput();
     goTo('common', 0);
